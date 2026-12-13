@@ -4,6 +4,8 @@ import nltk
 import streamlit as st
 from nltk.corpus import stopwords
 
+MIN_WORDS = 50  # change to 20 or 30 if you want
+
 st.set_page_config(page_title="Fake News Detector", page_icon="📰", layout="centered")
 
 nltk.download("stopwords", quiet=True)
@@ -90,7 +92,7 @@ st.markdown(
     """
     <div class="hero">
         <h1>📰 Fake News Detector</h1>
-        <p>Paste a news article and find out if it looks real or fake</p>
+        <p>Paste an English news article and find out if it looks real or fake</p>
     </div>
     <div class="stats">
         <div class="stat"><b>98.3%</b><span>Accuracy</span></div>
@@ -108,8 +110,8 @@ text = st.text_area(
 )
 
 if st.button("🔍 Analyze"):
-    if not text.strip():
-        st.warning("Please enter some text.")
+    if len(text.split()) < MIN_WORDS:
+        st.warning(f"Please paste a full news article (at least {MIN_WORDS} words).")
     else:
         with st.spinner("Analyzing..."):
             proba = model.predict_proba(vec.transform([clean(text)]))[0]
@@ -141,7 +143,7 @@ st.markdown(
     """
     <div class="foot">
         Built by Nandu T · <a href="https://github.com/Nandu-T/Fake-news-detection" target="_blank">View code on GitHub</a><br>
-        Trained on one news dataset, so it can be wrong on other writing styles. Not a replacement for fact checking.
+        Works on English news articles only, not on messages, emails or opinions. Trained on one news dataset, so it can be wrong on other writing styles. Not a replacement for fact checking.
     </div>
     """,
     unsafe_allow_html=True,
