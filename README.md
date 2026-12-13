@@ -1,5 +1,7 @@
 # Fake News Detection using Machine Learning
+
 *Live Demo:* https://nandu-fake-news-detector.streamlit.app
+
 Classifies news articles as Fake or Real using TF-IDF and Logistic Regression, with a Streamlit web app.
 
 ## Results
